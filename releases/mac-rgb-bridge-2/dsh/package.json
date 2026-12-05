@@ -1,0 +1,15 @@
+{
+  "name": "rotating-flower-dsh",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./flower-observer.mjs",
+    "./client": "./flower-client.js"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": ["@deepseek-ai/dsh-api-session-controller", "@deepseek-ai/dsh-client-connection"]
+    }
+  }
+}
