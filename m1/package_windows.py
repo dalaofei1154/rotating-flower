@@ -16,9 +16,9 @@ from windows_setup import APP_FILES, BRIDGE_FILES, SOURCES, VERSION
 NAME = 'RotatingFlower-Windows-v' + VERSION
 SCRIPTS = ('install.cmd', 'start.cmd', 'stop.cmd', 'check.cmd', 'diagnose.cmd', 'uninstall.cmd',
            'launch.cmd', 'find-python.ps1')
-GUIDE = """旋转花 · Windows 软件预览版
+GUIDE = 'Windows Codex 四色灯 rc.3 · 给 Windows 端 Codex\n请在交互用户下解压完整包，核对 manifest.json 中的文件校验值；先读取既有 config.json 并记下来源、串口、模式和原版本，以便恢复。找已有受支持 Python 3.11+，优先复用原桥接环境对应的独立基础解释器；缺少时按本机权限从 Python 官方来源补齐。不要改动朋友的 AI 应用或聊天。\n安装用原生 Windows Python 运行 app/windows_setup.py install --enable-hardware。首次安装加 --source codex；已有来源包括 Codex 则保留已有设置，否则在原来源上加入 codex。不要同时启动两份占用 USB 的后台。若 Agent 沙箱与桌面用户不同或后台被回收，把同一命令交给用户在独立 PowerShell 执行。安装后用同一解释器运行 app/windows_setup.py status，核对版本、running、status_current、Codex 来源及设备数。在安装目录 status.json 查看 devices 的 capabilities。需要 color 与 steady_green。若缺失先报告并换已验证的四色板，勿自动刷写。\n让其他来源空闲。用真实 Codex 交互逐项进行：实际审批卡出现时看红呼吸；需要自由输入的卡看黄呼吸；有选项的卡看蓝呼吸。每次处理后记录灭灯或下一项提醒。绿灯需要两个同时工作的聊天，一个成功完成后暂不打开，另一个仍在工作；确认绿灯持续常亮、小花继续转；打开已完成聊天，确认绿灭；所有任务结束后确认停转灭灯。普通聊天文字提问不能替代卡片。单项未能触发就留待实测，不模拟通过。记录每项的时间、状态、设备回执和用户所见。结束时汇总，不记录聊天正文。发生回归可使用之前留存的 Windows Codex 四色 rc.2 原包重装并恢复原设置。\n\n' + """旋转花 · Windows 软件预览版
 
-Windows 软件预览版 preview.7 包含后台状态文件占用修复（PR #11）。
+Windows Codex 四色灯本地候选版 rc.3。基于 starring123 在 GitHub Issue #12 提供的只读接口补丁。旧接口缺失时核对 sources.codex.runtime_transport 是否为 codex_app_tools_pipe。绿灯亮后打开准确的完成聊天，再切回仍在工作的聊天。检查绿灯持续熄灭、仍在转动；可用 sources.codex.last_view_clear 对照此次完成和查看时间。当前 Windows 原生及实物验收待做。请按随附的 Windows Codex 实测说明安装和记录。保留 preview.7 的后台状态文件占用修复。
 已安装旧预览版：把本 ZIP 完整解压到新文件夹，直接双击新版 install.cmd，无需先卸载。
 安装器会沿用原有来源、路径、串口和模式，安装完成后启动后台。如果原来启用了硬件，小花可能恢复转动。
 安装成功后运行同目录的 check.cmd，确认 running 和 status_current 均为 true。使用 DSH 的用户请重启 DSH。

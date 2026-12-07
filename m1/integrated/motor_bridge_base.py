@@ -99,7 +99,7 @@ def is_root_meta(record: dict) -> bool:
     meta = record.get("payload") or {}
     source = meta.get("source")
     return (not meta.get("parent_thread_id")
-            and meta.get("thread_source") in ("user", "voice_chat")
+            and meta.get("thread_source") in ("user", "voice_chat", "agent_created_thread")
             and not (isinstance(source, dict) and ("subagent" in source or "guardian" in source))
             and isinstance(meta.get("id"), str))
 

@@ -20,7 +20,7 @@ from source_config import CHOICES, enabled_sources
 from claude_code_adapter import claude_root as resolve_claude_root
 from dsh_setup import DshPluginChange
 
-VERSION = '0.7.0-windows-preview.7'
+VERSION = '0.7.0-windows-codex-colors-rc.3'
 RUN_KEY = r'Software\Microsoft\Windows\CurrentVersion\Run'
 RUN_VALUE = 'RotatingFlower'
 SOURCES = CHOICES
@@ -29,7 +29,7 @@ BRIDGE_FILES = (
     'runtime_feed.py', 'state_reducer.py', 'root_catalog.py',
     'workbuddy_adapter.py', 'dsh_adapter.py', 'qodercn_adapter.py', 'source_config.py',
     'claude_code_adapter.py', 'claude_process.py',
-    'platform_support.py', 'serial_transport.py', 'windows_ipc.py',
+    'platform_support.py', 'serial_transport.py', 'windows_ipc.py', 'app_tools_feed.py', 'desktop_views.py',
 )
 APP_FILES = ('windows_setup.py', 'dsh_setup.py', 'dsh/flower-observer.mjs',
              'windows/requirements.txt')

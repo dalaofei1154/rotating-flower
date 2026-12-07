@@ -178,7 +178,8 @@ class ReadOnlyBridgeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, \
                 patch.object(bridge, 'DesktopRuntimeFeed') as feed:
             source = bridge.CodexSource(Path(directory) / 'sessions', None, r'\\.\pipe\explicit-test')
-            feed.assert_called_once_with(socket_path=r'\\.\pipe\explicit-test', refresh_seconds=2)
+            feed.assert_called_once_with(socket_path=r'\\.\pipe\explicit-test', refresh_seconds=2,
+                                         sessions_root=Path(directory) / 'sessions')
             source.close()
 
 

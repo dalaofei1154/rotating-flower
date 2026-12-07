@@ -1,8 +1,12 @@
-"""Read-only observer of the existing local Codex desktop IPC stream.
+"""Read-only observer of the existing local Codex desktop status.
 
 This private desktop protocol was verified against installed 26.1027.51404.
 It never starts/resumes a chat or sends approval/input decisions. No message
 text or tool arguments are exposed in snapshot() or written to disk.
+
+Local Windows compatibility patch: when the legacy pipe is absent, read live
+metadata from the existing app-tools pipe. Do not create a replacement server
+or infer activity from an unrelated app-server process.
 """
 from __future__ import annotations
 
@@ -20,7 +24,7 @@ import uuid
 
 
 WATCH_FIELDS = {"id", "hostId", "parentThreadId", "threadSource", "source",
-                "threadRuntimeStatus", "requests", "latestReasoningEffort"}
+                "threadRuntimeStatus", "requests", "latestReasoningEffort", "hasUnreadTurn"}
 VALID_STATUS = {"active", "idle", "notLoaded", "systemError"}
 VALID_FLAGS = {"waitingOnApproval", "waitingOnUserInput"}
 
@@ -115,6 +119,14 @@ def normalize_metadata(thread_id, state, observed_at):
                   if k in request and isinstance(request[k], (str, int))}
         params = request.get("params")
         if isinstance(params, dict):
+            if request.get("method") == "item/tool/requestUserInput":
+                questions = params.get("questions")
+                if isinstance(questions, list):
+                    record["has_options"] = any(
+                        isinstance(q, dict) and isinstance(q.get("options"), list)
+                        and any(isinstance(opt, dict) and opt.get("label")
+                                for opt in q["options"])
+                        for q in questions)
             for k in ("threadId", "turnId", "itemId"):
                 if isinstance(params.get(k), (str, int)):
                     record[k] = params[k]
@@ -122,6 +134,7 @@ def normalize_metadata(thread_id, state, observed_at):
     parent = state.get("parentThreadId")
     return {"thread_id": thread_id, "host_id": state.get("hostId", "local"),
             "parent_thread_id": parent, "runtime_status": normalized_status,
+            "unread": state.get("hasUnreadTurn") if type(state.get("hasUnreadTurn")) is bool else None,
             "requests": requests, "observed_at": observed_at,
             "owner_found": True, "archived": False,
             "latest_reasoning_effort": state.get("latestReasoningEffort")}
@@ -130,8 +143,11 @@ def normalize_metadata(thread_id, state, observed_at):
 class DesktopRuntimeFeed:
     """Background socket reader; set_targets()/snapshot() never perform I/O."""
 
-    def __init__(self, socket_path=None, refresh_seconds=2.0, reconnect_seconds=2.0):
+    def __init__(self, socket_path=None, refresh_seconds=2.0, reconnect_seconds=2.0, sessions_root=None):
         self.socket_path = str(socket_path or default_endpoint())
+        self.sessions_root = sessions_root
+        self._compat = None
+        self._allow_app_tools = sys.platform == 'win32' and self.socket_path == default_endpoint()
         self.refresh_seconds = max(2.0, float(refresh_seconds))
         self.reconnect_seconds = max(0.2, float(reconnect_seconds))
         self._lock = threading.Lock()
@@ -155,12 +171,22 @@ class DesktopRuntimeFeed:
         with self._lock:
             self._targets = valid
             self._threads = {k: v for k, v in self._threads.items() if k in valid}
+            if self._compat is not None:
+                self._compat.set_targets(valid)
 
     def snapshot(self):
         with self._lock:
+            if self._compat is not None:
+                return self._compat.snapshot()
             return copy.deepcopy({"source": "codex_desktop_ipc", "connected": self._connected,
                                   "error": self._error, "last_message_at": self._last_message_at,
                                   "threads": self._threads})
+
+    def _close_compat(self):
+        with self._lock:
+            compat, self._compat = self._compat, None
+        if compat is not None:
+            compat.close()
 
     def close(self):
         self._stop.set()
@@ -202,6 +228,7 @@ class DesktopRuntimeFeed:
         while not self._stop.is_set():
             try:
                 self._sock = open_transport(self.socket_path)
+                self._close_compat()
                 self._client = "initializing-client"
                 self._pending, self._owners, self._states, self._revisions = {}, {}, {}, {}
                 self._pending_deadlines = {}
@@ -251,6 +278,17 @@ class DesktopRuntimeFeed:
                 with self._lock:
                     self._connected = False
                     self._error = type(exc).__name__
+                missing_default = (self._allow_app_tools and self._sock is None
+                                   and isinstance(exc, FileNotFoundError))
+                if missing_default and not self._stop.is_set():
+                    if self._compat is None:
+                        from app_tools_feed import AppToolsRuntimeFeed
+                        compat = AppToolsRuntimeFeed(self.sessions_root, self.refresh_seconds)
+                        with self._lock:
+                            compat.set_targets(self._targets)
+                            self._compat = compat
+                else:
+                    self._close_compat()
             finally:
                 with self._lock:
                     self._connected = False
@@ -260,6 +298,7 @@ class DesktopRuntimeFeed:
                     self._sock.close()
                     self._sock = None
             self._stop.wait(self.reconnect_seconds)
+        self._close_compat()
 
     def _handle(self, message, targets):
         if not isinstance(message, dict):
@@ -310,6 +349,15 @@ class DesktopRuntimeFeed:
         params = message.get("params", {})
         tid = params.get("conversationId")
         if tid not in targets or params.get("hostId", "local") != "local":
+            return
+        if message.get("method") == "thread-read-state-changed":
+            unread = params.get("hasUnreadTurn")
+            if (tid in self._states and type(unread) is bool
+                    and message.get("sourceClientId") == self._owners.get(tid)):
+                self._states[tid]["hasUnreadTurn"] = unread
+                with self._lock:
+                    if tid in self._threads:
+                        self._threads[tid]["unread"] = unread
             return
         if message.get("method") == "thread-archived":
             if message.get("sourceClientId") != self._owners.get(tid):
