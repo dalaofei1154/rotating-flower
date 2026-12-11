@@ -1,127 +1,67 @@
-<div align="center">
-  <img src="docs/media/flower-mark.svg" width="64" alt="Rotating Flower" />
-  <h1>Rotating Flower</h1>
-  <p><strong>A little flower that moves with your AI.</strong></p>
-  <p>It spins while your AI is working and lights up when it needs you.<br />Plug it into your Mac over USB, then get on with something else.</p>
-  <p><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
-  <p><a href="#watch">Watch</a> · <a href="#start">Get started</a> · <a href="#compatibility">Supported apps</a> · <a href="#models">Models</a> · <a href="#faq">FAQ</a></p>
-</div>
+# Rotating Flower · 旋转花
 
-<p align="center"><strong><a href="https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0-mac-rgb-upgrade.2">Download the Apple silicon Mac preview · DSH, Codex and WorkBuddy</a></strong></p>
-<p align="center"><a href="https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0-mac-rgb-upgrade.2"><img src="docs/media/codex-four-colors-preview.jpg" alt="Rotating Flower on a desk and four close-ups: red for approval, yellow for typing, blue for choices, steady green for an unread result while another chat is working" width="480" /></a></p>
+**English** · [简体中文](README.zh-CN.md)
+
+I built this USB desk daisy so I could tell when Codex needed me without switching windows. The petals spin while a task runs. When the assistant needs my input, the little light on the pot comes on. It also works with WorkBuddy and DeepSeek Harness.
+
+**[Print the blue-pot daisy](https://github.com/dalaofei1154/rotating-flower/releases/tag/b01-daisy-20261211)** · **[Follow the illustrated build](docs/diy-guide/README.en.md)** · **[Choose your software](#compatibility)**
+
+<p align="center"><img src="docs/media/codex-four-colors-preview-en.jpg" width="580" alt="A cat-faced flower next to a Mac. Four close-ups show the red approval light, yellow text-input light, blue choice light and steady green unread-result light." /></p>
 
 <a id="watch"></a>
-## Meet the flower
+
+## See it in action
+
+Watch the petals change speed as the task runs, then watch the light when the assistant needs a reply. The 46-second demo has English narration and English and Chinese subtitles.
 
 https://github.com/user-attachments/assets/f6ea34b5-76c4-4571-9aa7-4811f79ccf80
 
-46 seconds with the real flower: spinning, different speeds, a reminder light, and work resuming after a reply. English narration with Chinese and English subtitles.
-
-[Download the original video](docs/media/rotating-flower-demo-en-zh.mp4) · [中文页面](README.zh-CN.md#watch) · [B01 printable models](hardware/README.md)
-
-Windows installer source and test-candidate work are being integrated. See the [Windows preview instructions](docs/windows.md) and [contribution provenance](docs/windows-contributions.md). Existing v0.7.0 downloads remain Mac-only; no new Windows release is announced here.
-
-## What it tells you
-
-| Your AI task | Your flower |
-| --- | --- |
-| Working | The flower head spins |
-| Paused for your answer or approval | The light pulses; the flower pauses too, unless another task is working |
-| Some tasks work while another waits | The flower spins with the light on |
-| Everything is done, with nothing waiting for you | The flower stops and the light turns off |
-
-Each mode has a speed preset. When several tasks run together, the flower uses the fastest active preset. Some questions let work continue while you answer, so the light can come on while the flower keeps turning.
+[Download the demo](docs/media/rotating-flower-demo-en-zh.mp4) · [Full assembly video on Bilibili (Mandarin, 2 min 59 sec)](https://www.bilibili.com/video/BV1kWCtzkE2W/)
 
 <a id="start"></a>
-## Start with what you have
+<a id="models"></a>
 
-| Already have a flower? | Want to make one? |
-| --- | --- |
-| Connect it to your Mac and install the software. | Download the [ten B01 parts](hardware/README.md) and follow the build guide. |
-| **[Install Mac software](#install)** | **[Build the daisy edition](docs/diy-guide/README.en.md)** |
-| Start with an assembled flower running the combined motor + light firmware. | [Materials list](docs/diy-guide/BOM.md) · [Model status](#models) · [Wiring](docs/diy-guide/WIRING.md) |
+## Build the blue-pot daisy
+
+The B01 model pack contains the ten printed parts shown in the build, arranged across seven 3MF print projects. It also includes thirteen color-separated STL meshes and editable Blender files. Buy the electronics separately. My November 2026 build came to CNY 53.92 for the listed electronics, wiring and printed parts.
+
+1. Download the **[B01 model ZIP](https://github.com/dalaofei1154/rotating-flower/releases/download/b01-daisy-20261211/Rotating-Flower-B01-Daisy.zip)**. Check the [bill of materials](docs/diy-guide/BOM.md#costs) and [print settings](hardware/README.md).
+2. Follow the [photo guide](docs/diy-guide/README.en.md) and [wiring diagram](docs/diy-guide/WIRING.md). Unplug USB before wiring. Thread the white motor plug through the square hole in the lid before fitting the stem.
+3. Flash the [motor and light firmware](firmware/README.md), connect with a USB data cable and choose the bridge software below. Use the [checklist](docs/diy-guide/CHECKLIST.md) to test the assembled flower.
 
 <a id="compatibility"></a>
-## Supported apps and versions
-
-| App | Flower software | Mac support |
-| --- | --- | --- |
-| Codex | [v0.7.0 — available now](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0) | Apple silicon · macOS 12+ |
-| WorkBuddy | [v0.7.0 — available now](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0) | Apple silicon · macOS 12+ |
-| [DeepSeek Harness (DSH)](docs/dsh-macos.md) | [v0.7.0 — available now](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0) | Apple silicon · macOS 13+ |
-| [Qoder CN](docs/qodercn.md) | Source integration; no packaged release yet | macOS source · Windows candidate tested separately |
-| [Claude Code interactive CLI](docs/claude-code.md) | Opt-in source integration; no packaged release yet | Windows CLI 2.1.225 tested · Mac/hardware acceptance pending |
-
-
 <a id="install"></a>
-### Install on your Mac
 
-**[Download v0.7.0 for Apple silicon](https://github.com/dalaofei1154/rotating-flower/releases/download/v0.7.0/RotatingFlower-Mac-v0.7.0.zip)** · [Release notes](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0)
+## Choose your software
 
-1. Connect the flower with a USB data cable and extract the ZIP.
-2. Double-click **安装小花.command** and follow the prompts.
-3. Open and sign in to Codex, WorkBuddy or DSH, then start a task. Restart DSH after installation to load its plugin.
-
-The installer includes Python and automatically enables installed apps. Open DSH at least once before installing so that it creates its profile. See the [installation guide](docs/open-release/INSTALL.md#en) for setup, upgrades and uninstalling, and the [DSH notes](docs/dsh-macos.md#english) for its tested version and behavior.
-
-<a id="models"></a>
-## Build the daisy edition
-
-**CNY 53.92 for the listed materials**: CNY 22.42 for electronics and wiring, plus CNY 31.50 for 3D printing (210 g × CNY 0.15/g). Prices shared on November 6, 2026; USB cable, tools, glue, tape and shipping are extra. [Cost breakdown and parts list](docs/diy-guide/BOM.md#costs)
-
-The blue-pot B01 daisy in the [assembly video](https://www.bilibili.com/video/BV1kWCtzkE2W/) uses ten printed parts. The package includes the seven original 3MF print projects, color-separated STL meshes and editable Blender files.
-
-**[Download the B01 model ZIP](https://github.com/dalaofei1154/rotating-flower/releases/download/b01-daisy-20261211/Rotating-Flower-B01-Daisy.zip)** · [Printing and license notes](hardware/README.md) · [Complete DIY materials](docs/open-release/README.en.md)
-
-| Step | What to do |
+| Your setup | Where to start |
 | --- | --- |
-| 1. Prepare | Check the [materials list](docs/diy-guide/BOM.md) and [print guide](docs/diy-guide/PRINTING.md) |
-| 2. Assemble | Follow the [illustrated tutorial](docs/diy-guide/README.en.md) and [wiring table](docs/diy-guide/WIRING.md) |
-| 3. Connect | Flash the [combined motor + light firmware](firmware/README.md), then install the Mac software |
-| 4. Check | Run through the [build checklist](docs/diy-guide/CHECKLIST.md) |
+| Apple silicon Mac with Codex, WorkBuddy or DeepSeek Harness | [Stable Mac installer v0.7.0](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0) · macOS 12+ for Codex and WorkBuddy, 13+ for DeepSeek Harness |
+| Apple silicon Mac with four-color firmware already on the flower | [Four-color Mac bridge preview .2](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0-mac-rgb-upgrade.2). If your flower still uses the amber reminder firmware, check the [board upgrade guide](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0-mac-rgb-upgrade.1) first. |
+| Windows with native Codex | [Four-color Windows release candidate rc.3](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0-windows-codex-colors-rc.3) · [Windows setup and testing](docs/windows.md) |
+| Claude Code or Qoder CN | Source setup for the [Claude Code interactive CLI](docs/claude-code.md) or [Qoder CN](docs/qodercn.md). The Claude Code adapter was tested with Windows CLI 2.1.225. Mac and physical-device validation are pending. |
 
-You'll need to buy the electronics separately. Use the part list inside the ZIP to match the printed parts to the assembly guide.
+For the stable Mac installer, unzip the download and double-click **安装小花.command**. It includes Python. For DeepSeek Harness, open the app once before installing, then restart it to load the plugin. [Installation, upgrades and removal](docs/open-release/INSTALL.md#en) · [DeepSeek Harness setup](docs/dsh-macos.md#english)
 
-My current build uses the L2 pot lid and P4 clear cap, and both rotation and lighting work. The flower center, clear cap and stem-to-lid connections are fitted without glue and are still a little loose. I'll keep improving those fits; for now, pick it up by the pot. [Build notes](docs/diy-guide/README.en.md)
+## Read the flower
 
-## How it works
+The bridge reads task status locally and sends it over USB to an ESP32, which drives the motor and light. The petals can keep spinning while the light is on if one task is working and another is waiting. Multiple running tasks use the fastest active speed preset. When everything finishes and there’s nothing left to check, the petals stop and the light goes out.
 
-```mermaid
-flowchart LR
-    A[Codex / WorkBuddy / DSH] --> B[Mac bridge: local task state]
-    B -->|USB| C[ESP32: combined firmware]
-    C --> D[Motor + attention light]
-```
-
-The Mac software reads local task status and sends commands to the ESP32 over USB. The controller runs the motor and the reminder light.
-
-| Explore | Entry |
+| On the four-color Codex build | What it means |
 | --- | --- |
-| Source for the download | [v0.7.0 source](https://github.com/dalaofei1154/rotating-flower/tree/v0.7.0/m1) |
-| DSH setup | [Adapter notes](docs/dsh-macos.md) |
-| Qoder CN setup | [Adapter notes](docs/qodercn.md) |
-| Hardware and firmware | [Model files](hardware/README.md) · [Combined firmware](firmware/README.md) |
-| Build updates | [DIY release notes](docs/open-release/RELEASE_NOTES.md) |
+| Red pulses | An action needs your approval |
+| Yellow light | A task is waiting for you to type a reply |
+| Blue light | A task is waiting for you to choose an option |
+| Steady green while the petals spin | A result is ready to read while another task is running |
+
+[Bridge source for v0.7.0](https://github.com/dalaofei1154/rotating-flower/tree/v0.7.0/m1)
 
 <a id="faq"></a>
-## A few practical questions
 
-**Does it need an internet connection or an API key?** The flower connects over USB and uses your apps' local task status. It needs no separate API key and sends no task records to a project server. Use your usual account to sign in to each AI app. [More about local data](docs/open-release/INSTALL.md#data)
+## About the project
 
-**Are model files available?** Yes. The ten B01 parts are available as 3MF, STL and Blender files. [Download and printing notes](hardware/README.md)
+The flower uses your apps’ local task status. It needs no separate API key and sends no task records to a project server. [Local data and setup](docs/open-release/INSTALL.md#data)
 
-## Share your build
+Designed and built by **Flynn**, with help from AI tools for modeling and code. The daisy shape was inspired by **秋池飞叶**. If you make one, I’d love to see how it turned out. [Share your build](https://github.com/dalaofei1154/rotating-flower/issues) · [Contributors and acknowledgements](docs/open-release/ATTRIBUTION.md) · [Windows contributors](docs/windows-contributions.md) · [Contributing](CONTRIBUTING.md)
 
-If you make one, I'd love to see it. Post a photo in [Issues](https://github.com/dalaofei1154/rotating-flower/issues), along with your printer and filament. Fit improvements and bug reports are welcome too. [Contribution guide](CONTRIBUTING.md)
-
-Made by **Flynn**, with help from AI tools for modeling and code. [Inspiration and acknowledgements](docs/open-release/ATTRIBUTION.md). This is a personal project. Formerly `codex-rotating-flower`.
-
-## License
-
-| Material | License |
-| --- | --- |
-| Software and firmware | MIT |
-| Written guides | CC BY 4.0 |
-| Models, photos, renders and videos | CC BY-NC-SA 4.0 |
-
-See [LICENSES.md](LICENSES.md) for the scope of each license and third-party credits. Please contact me about commercial use of the models or media.
+Software and firmware are MIT licensed. Written guides use CC BY 4.0. Models, photos, renders and videos use CC BY-NC-SA 4.0. [License details and commercial use](LICENSES.md)
