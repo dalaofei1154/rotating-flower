@@ -17,7 +17,7 @@ https://github.com/user-attachments/assets/f6ea34b5-76c4-4571-9aa7-4811f79ccf80
 
 46 seconds with the real flower: spinning, different speeds, a reminder light, and work resuming after a reply. English narration with Chinese and English subtitles.
 
-[Download the original video](docs/media/rotating-flower-demo-en-zh.mp4) · [中文页面](README.zh-CN.md#watch) · [Model redesign status](hardware/README.md)
+[Download the original video](docs/media/rotating-flower-demo-en-zh.mp4) · [中文页面](README.zh-CN.md#watch) · [B01 printable models](hardware/README.md)
 
 Windows installer source and test-candidate work are being integrated. See the [Windows preview instructions](docs/windows.md) and [contribution provenance](docs/windows-contributions.md). Existing v0.7.0 downloads remain Mac-only; no new Windows release is announced here.
 
@@ -37,7 +37,7 @@ Each mode has a speed preset. When several tasks run together, the flower uses t
 
 | Already have a flower? | Want to make one? |
 | --- | --- |
-| Connect it to your Mac and install the software. | Review the build guide; model downloads are paused during the redesign. |
+| Connect it to your Mac and install the software. | Download the [ten B01 parts](hardware/README.md) and follow the build guide. |
 | **[Install Mac software](#install)** | **[Build the daisy edition](docs/diy-guide/README.en.md)** |
 | Start with an assembled flower running the combined motor + light firmware. | [Materials list](docs/diy-guide/BOM.md) · [Model status](#models) · [Wiring](docs/diy-guide/WIRING.md) |
 
@@ -69,11 +69,9 @@ The installer includes Python and automatically enables installed apps. Open DSH
 
 **CNY 53.92 for the listed materials**: CNY 22.42 for electronics and wiring, plus CNY 31.50 for 3D printing (210 g × CNY 0.15/g). Prices shared on November 6, 2026; USB cable, tools, glue, tape and shipping are extra. [Cost breakdown and parts list](docs/diy-guide/BOM.md#costs)
 
-The previous daisy models have been withdrawn from the current version. Model downloads will return after the visible design is redrawn.
+The blue-pot B01 daisy in the [assembly video](https://www.bilibili.com/video/BV1kWCtzkE2W/) uses ten printed parts. The package includes the seven original 3MF print projects, color-separated STL meshes and editable Blender files.
 
-**模型重新设计中 / Models being redesigned**
-
-**[Model availability](hardware/README.md)** · [Print files temporarily unavailable](hardware/README.md) · [Complete DIY materials](docs/open-release/README.en.md)
+**[Download the B01 model ZIP](https://github.com/dalaofei1154/rotating-flower/releases/download/b01-daisy-20261211/Rotating-Flower-B01-Daisy.zip)** · [Printing and license notes](hardware/README.md) · [Complete DIY materials](docs/open-release/README.en.md)
 
 | Step | What to do |
 | --- | --- |
@@ -82,7 +80,7 @@ The previous daisy models have been withdrawn from the current version. Model do
 | 3. Connect | Flash the [combined motor + light firmware](firmware/README.md), then install the Mac software |
 | 4. Check | Run through the [build checklist](docs/diy-guide/CHECKLIST.md) |
 
-You'll need to buy the electronics separately. The existing build and printing notes document the previous version and will be updated for the redesigned models.
+You'll need to buy the electronics separately. Use the part list inside the ZIP to match the printed parts to the assembly guide.
 
 My current build uses the L2 pot lid and P4 clear cap, and both rotation and lighting work. The flower center, clear cap and stem-to-lid connections are fitted without glue and are still a little loose. I'll keep improving those fits; for now, pick it up by the pot. [Build notes](docs/diy-guide/README.en.md)
 
@@ -110,7 +108,7 @@ The Mac software reads local task status and sends commands to the ESP32 over US
 
 **Does it need an internet connection or an API key?** The flower connects over USB and uses your apps' local task status. It needs no separate API key and sends no task records to a project server. Use your usual account to sign in to each AI app. [More about local data](docs/open-release/INSTALL.md#data)
 
-**Are model files available?** Model downloads are temporarily unavailable while the visible design is redrawn independently. [Redesign status](hardware/README.md)
+**Are model files available?** Yes. The ten B01 parts are available as 3MF, STL and Blender files. [Download and printing notes](hardware/README.md)
 
 ## Share your build
 

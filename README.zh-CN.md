@@ -29,7 +29,7 @@ https://github.com/user-attachments/assets/f6ea34b5-76c4-4571-9aa7-4811f79ccf80
 
 46 秒实拍：工作时旋转、不同档位的转速、等待输入时亮灯，以及回答后恢复工作。英文旁白，中英双语字幕。
 
-[下载原版视频](docs/media/rotating-flower-demo-en-zh.mp4) · [English page](README.md#watch) · [模型重新设计进展](hardware/README.md)
+[下载原版视频](docs/media/rotating-flower-demo-en-zh.mp4) · [English page](README.md#watch) · [B01 十件打印模型](hardware/README.md)
 
 | AI 的状态 | 小花的表现 |
 | --- | --- |
@@ -47,7 +47,7 @@ https://github.com/user-attachments/assets/f6ea34b5-76c4-4571-9aa7-4811f79ccf80
 | 你现在的情况 | 下一步 |
 | --- | --- |
 | 已经有装好的小花 | [安装 Mac 软件](#install)，连接 Codex、WorkBuddy 或 DSH |
-| 想从零做一朵 | 可先阅读[图解制作教程](docs/diy-guide/README.md)；模型重新设计期间暂停下载 |
+| 想从零做一朵 | 下载[B01 十件打印模型](hardware/README.md)，跟着[图解制作教程](docs/diy-guide/README.md)装配 |
 
 <a id="compatibility"></a>
 
@@ -85,11 +85,9 @@ Windows 安装器源码与测试候选正在整合，见 [Windows 预览说明](
 
 **本次所列材料合计 53.92 元**：电子配件与线材 22.42 元，3D 打印件 31.50 元（210 g × 0.15 元/g）。这是我在 2026 年 11 月 6 日提供的参考价格，USB 数据线、工具、胶和胶带、运费另计。[查看成本明细与材料清单](docs/diy-guide/BOM.md#costs)
 
-**模型重新设计中 / Models being redesigned**
+[装配视频](https://www.bilibili.com/video/BV1kWCtzkE2W/)里的蓝盆雏菊用到十个打印件。下载包内有七盘实拍 3MF、分色 STL 和可编辑的 Blender 源文件。
 
-旧版雏菊模型已从当前版本撤下，暂不提供下载。现有制作与打印说明记录旧版装配过程，待可见外形独立重新设计后更新。
-
-**[模型重新设计说明](hardware/README.md)** · [打印文件暂不可用](hardware/README.md) · [材料清单](docs/diy-guide/BOM.md) · [完整资料入口](docs/open-release/README.md)
+**[下载 B01 十件套 ZIP](https://github.com/dalaofei1154/rotating-flower/releases/download/b01-daisy-20261211/Rotating-Flower-B01-Daisy.zip)** · [打印与许可说明](hardware/README.md) · [材料清单](docs/diy-guide/BOM.md) · [完整资料入口](docs/open-release/README.md)
 
 1. **准备材料**：按材料清单购买电机、控制板、灯板、线材和紧固件。
 2. **打印与试装**：选择模型、确认颜色与数量，试试各个接口的松紧。
@@ -124,7 +122,7 @@ Mac 上的小花软件读取本机任务状态，通过 USB 把指令发给 ESP3
 小花通过 USB 连接 Mac，读取应用在本机的任务状态，不需要另填 API Key，也不向本项目服务器上传任务记录。AI 应用照常用你自己的账号登录。[本地数据说明](docs/open-release/INSTALL.md#data)
 
 **现在还能下载模型吗？**<br />
-外观正在独立重新设计，暂不提供模型下载。新版完成后会在[模型说明页](hardware/README.md)发布。
+视频同款 B01 雏菊已公开 STL、3MF 和 Blender 源文件。[下载十件套与打印说明](hardware/README.md)
 
 ## 分享你做的小花
 
