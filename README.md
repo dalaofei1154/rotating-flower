@@ -4,9 +4,9 @@
 
 I built this USB desk daisy so I could tell when Codex needed me without switching windows. The petals spin while a task runs. When the assistant needs my input, the little light on the pot comes on. It also works with WorkBuddy and DeepSeek Harness.
 
-**[Print this daisy](https://github.com/dalaofei1154/rotating-flower/releases/tag/b01-daisy-20261211)** · **[Follow the illustrated build](docs/diy-guide/README.en.md)** · **[Choose your software](#compatibility)**
+**[Print the blue-pot daisy](https://github.com/dalaofei1154/rotating-flower/releases/tag/b01-daisy-20261211)** · **[Follow the illustrated build](docs/diy-guide/README.en.md)** · **[Choose your software](#compatibility)**
 
-<p align="center"><img src="docs/media/b01-daisy-workbench.jpg" width="660" alt="The assembled B01 daisy on Flynn’s workbench, with white petals, a yellow center and a small light on the blue pot." /></p>
+<p align="center"><img src="docs/media/codex-four-colors-preview-en.jpg" width="580" alt="A cat-faced flower next to a Mac. Four close-ups show the red approval light, yellow text-input light, blue choice light and steady green unread-result light." /></p>
 
 <a id="watch"></a>
 
@@ -54,7 +54,7 @@ The bridge reads task status locally and sends it over USB to an ESP32, which dr
 | Blue light | A task is waiting for you to choose an option |
 | Steady green while the petals spin | A result is ready to read while another task is running |
 
-[See the four lights on a real build](docs/media/codex-four-colors-preview.jpg) · [Bridge source for v0.7.0](https://github.com/dalaofei1154/rotating-flower/tree/v0.7.0/m1)
+[Bridge source for v0.7.0](https://github.com/dalaofei1154/rotating-flower/tree/v0.7.0/m1)
 
 <a id="faq"></a>
 

@@ -4,9 +4,9 @@
 
 我做了一朵放在键盘旁边的小雏菊，USB 插上电脑，抬头就知道 Codex 在忙什么。它开工，花瓣就转。它等我回答，花盆上的小灯就亮。换成 WorkBuddy 或 DeepSeek Harness 也能用。
 
-**[下载同款打印模型](https://github.com/dalaofei1154/rotating-flower/releases/tag/b01-daisy-20261211)** · **[看中文装配图解](docs/diy-guide/README.md)** · **[选适合你的软件](#compatibility)**
+**[下载蓝盆雏菊模型](https://github.com/dalaofei1154/rotating-flower/releases/tag/b01-daisy-20261211)** · **[看中文装配图解](docs/diy-guide/README.md)** · **[选适合你的软件](#compatibility)**
 
-<p align="center"><img src="docs/media/b01-daisy-workbench.jpg" width="660" alt="Flynn 工作台上刚装好的 B01 雏菊，白色花瓣、黄色花心，蓝色花盆的盖子上装着小灯。" /></p>
+<p align="center"><img src="docs/media/codex-four-colors-preview.jpg" width="580" alt="Mac 旁的小猫旋转花。下方四张实拍依次演示红灯等审批、黄灯等打字、蓝灯等选择、绿灯常亮提示未读结果。" /></p>
 
 <a id="watch"></a>
 
@@ -54,7 +54,7 @@ Mac 稳定版解压后，双击 **安装小花.command**，安装包自带 Pytho
 | 蓝灯亮 | 有选项等你来选 |
 | 花在转，绿灯常亮 | 有一份结果还没读，另一项任务仍在跑 |
 
-[看实物上的四种灯色](docs/media/codex-four-colors-preview.jpg) · [v0.7.0 桥接源码](https://github.com/dalaofei1154/rotating-flower/tree/v0.7.0/m1)
+[v0.7.0 桥接源码](https://github.com/dalaofei1154/rotating-flower/tree/v0.7.0/m1)
 
 <a id="faq"></a>
 
