@@ -1,137 +1,67 @@
-<p align="center">
-  <img src="docs/media/flower-mark.svg" width="64" height="64" alt="旋转花标记">
-</p>
+# 旋转花 · Rotating Flower
 
-<h1 align="center">Rotating Flower · 旋转花</h1>
+[English](README.md) · **简体中文**
 
-<p align="center"><strong>AI 在忙，一眼可见。</strong></p>
+我做了一朵放在键盘旁边的小雏菊，USB 插上电脑，抬头就知道 Codex 在忙什么。它开工，花瓣就转。它等我回答，花盆上的小灯就亮。换成 WorkBuddy 或 DeepSeek Harness 也能用。
 
-<p align="center"><a href="README.md">English</a> · 简体中文</p>
+**[下载同款打印模型](https://github.com/dalaofei1154/rotating-flower/releases/tag/b01-daisy-20261211)** · **[看中文装配图解](docs/diy-guide/README.md)** · **[选适合你的软件](#compatibility)**
 
-<p align="center">
-  <a href="#watch">看视频</a> ·
-  <a href="#start">开始使用</a> ·
-  <a href="#compatibility">应用支持</a> ·
-  <a href="#models">模型与制作</a> ·
-  <a href="#faq">常见问题</a>
-</p>
-
-一朵通过 USB 连接 Mac 的桌面小花。AI 工作时，花盘跟着转；需要你回答时，小灯会亮起来。你可以先忙别的，抬头看看它。
-
-<p align="center"><strong><a href="https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0-mac-rgb-upgrade.2">下载 Apple 芯片 Mac 四色桥接预览版 · DSH、Codex、WorkBuddy</a></strong></p>
-<p align="center"><a href="https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0-mac-rgb-upgrade.2"><img src="docs/media/codex-four-colors-preview.jpg" alt="小猫旋转花实拍：红灯等审批、黄灯等打字、蓝灯等选择、绿灯常亮表示其他聊天仍在运行时有未读完成结果" width="480" /></a></p>
+<p align="center"><img src="docs/media/b01-daisy-workbench.jpg" width="660" alt="Flynn 工作台上刚装好的 B01 雏菊，白色花瓣、黄色花心，蓝色花盆的盖子上装着小灯。" /></p>
 
 <a id="watch"></a>
 
-## 看看小花怎么工作
+## 看它怎么动，也看它怎么装
+
+**[在 B 站看完整装配教程 · 中文配音，2 分 59 秒](https://www.bilibili.com/video/BV1kWCtzkE2W/)**。我负责动手，小飞行员 Rivet 负责讲解。想看花盆里有什么，从 00:45 看装托盘和接线。想看五档转速和四色灯，直接跳到 02:08。
+
+下面这段 46 秒实拍演示了任务开始、花盘变速、等回复时亮灯，以及回答后继续转动。英文旁白，中英字幕。[下载演示视频](docs/media/rotating-flower-demo-en-zh.mp4)
 
 https://github.com/user-attachments/assets/f6ea34b5-76c4-4571-9aa7-4811f79ccf80
 
-46 秒实拍：工作时旋转、不同档位的转速、等待输入时亮灯，以及回答后恢复工作。英文旁白，中英双语字幕。
-
-[下载原版视频](docs/media/rotating-flower-demo-en-zh.mp4) · [English page](README.md#watch) · [B01 十件打印模型](hardware/README.md)
-
-| AI 的状态 | 小花的表现 |
-| --- | --- |
-| 正在工作 | 花盘转动 |
-| 任务暂停，等你回答或授权 | 呼吸灯亮起；如果没有其他任务在运行，花盘也会停下 |
-| 有的任务工作，有的任务等待 | 一边转动，一边亮灯 |
-| 全部工作结束，也没有等你处理的事 | 停转，灯灭 |
-
-不同模式有各自的预设转速，同时跑多个任务时，取其中最高的一档。有些问题不会暂停工作，这时小花会继续转，灯也会亮着等你回答。
-
 <a id="start"></a>
-
-## 从这里开始
-
-| 你现在的情况 | 下一步 |
-| --- | --- |
-| 已经有装好的小花 | [安装 Mac 软件](#install)，连接 Codex、WorkBuddy 或 DSH |
-| 想从零做一朵 | 下载[B01 十件打印模型](hardware/README.md)，跟着[图解制作教程](docs/diy-guide/README.md)装配 |
-
-<a id="compatibility"></a>
-
-## 支持哪些应用
-
-| 应用 | 当前版本入口 | 状态 |
-| --- | --- | --- |
-| Codex | [v0.7.0](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0) | 已提供下载 |
-| WorkBuddy | [v0.7.0](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0) | 已提供下载 |
-| DeepSeek Harness（DSH） | [v0.7.0](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0) | 已提供下载 · [适配说明](docs/dsh-macos.md) |
-| Qoder CN | 源码接入，尚未发布安装包 | macOS 源码入口；Windows 候选版另行验证 · [适配说明](docs/qodercn.md) |
-| Claude Code 交互 CLI | 显式启用的源码接入，尚未发布安装包 | Windows CLI 2.1.225 已测；Mac 和硬件待验收 · [适配说明](docs/claude-code.md#中文说明) |
-
-小花软件支持 **Apple 芯片 Mac、macOS 12+**；DSH 自身需要 **macOS 13+**。
-
-Windows 安装器源码与测试候选正在整合，见 [Windows 预览说明](docs/windows.md) 和 [贡献记录](docs/windows-contributions.md)。现有 v0.7.0 下载包仍仅用于 Mac，Windows 新包尚未正式发布。
-
-<a id="install"></a>
-
-## 已有小花：安装 Mac 软件
-
-**[下载 v0.7.0 安装包](https://github.com/dalaofei1154/rotating-flower/releases/download/v0.7.0/RotatingFlower-Mac-v0.7.0.zip)** · [完整安装与升级说明](docs/open-release/INSTALL.md)
-
-先装好小花，烧录[旋转＋提醒灯组合固件](firmware/README.md)，并安装好 Codex、WorkBuddy 或 DSH。使用 DSH 时，安装小花前先打开一次 DSH，让它生成本机配置。小花安装包自带 Python，不需要单独填写 API Key。
-
-1. 用 USB **数据线**连接小花，解压安装包。
-2. 双击 `安装小花.command`，跟着提示安装。
-3. 打开并登录所用应用，开始一个任务。DSH 需要在安装后退出并重新打开，以加载插件。
-
-安装器会自动启用已安装的应用；安装、升级和卸载的具体步骤见[安装说明](docs/open-release/INSTALL.md)。DSH 的适配版本、行为与实测范围见[适配说明](docs/dsh-macos.md)。
-
 <a id="models"></a>
 
-## 从模型，到你桌上的小花
+## 做一朵视频里的蓝盆雏菊
 
-**本次所列材料合计 53.92 元**：电子配件与线材 22.42 元，3D 打印件 31.50 元（210 g × 0.15 元/g）。这是我在 2026 年 11 月 6 日提供的参考价格，USB 数据线、工具、胶和胶带、运费另计。[查看成本明细与材料清单](docs/diy-guide/BOM.md#costs)
+B01 一盆共十个打印件。下载包里有实拍用的七盘 3MF、十三个分色 STL 网格，以及可编辑的 Blender 源文件。电子件需要另购。按我 2026 年 11 月那次用料计算，清单里的电子件、线材和打印件合计 **53.92 元**。
 
-[装配视频](https://www.bilibili.com/video/BV1kWCtzkE2W/)里的蓝盆雏菊用到十个打印件。下载包内有七盘实拍 3MF、分色 STL 和可编辑的 Blender 源文件。
+1. 下载 **[B01 模型 ZIP](https://github.com/dalaofei1154/rotating-flower/releases/download/b01-daisy-20261211/Rotating-Flower-B01-Daisy.zip)**，对照[材料与费用清单](docs/diy-guide/BOM.md#costs)备料，按[打印说明](hardware/README.md)选文件。
+2. 跟着[中文装配图解](docs/diy-guide/README.md)和[接线图](docs/diy-guide/WIRING.md)动手。接线前先拔 USB。电机的白插头要先穿过盆盖的方孔，再插花茎，这一步做反了得拆回来。
+3. 烧录[电机与灯光组合固件](firmware/README.md)，用 USB 数据线连接电脑，再按下表安装桥接软件。装好后可以照[检查表](docs/diy-guide/CHECKLIST.md)试转、试灯。
 
-**[下载 B01 十件套 ZIP](https://github.com/dalaofei1154/rotating-flower/releases/download/b01-daisy-20261211/Rotating-Flower-B01-Daisy.zip)** · [打印与许可说明](hardware/README.md) · [材料清单](docs/diy-guide/BOM.md) · [完整资料入口](docs/open-release/README.md)
+<a id="compatibility"></a>
+<a id="install"></a>
 
-1. **准备材料**：按材料清单购买电机、控制板、灯板、线材和紧固件。
-2. **打印与试装**：选择模型、确认颜色与数量，试试各个接口的松紧。
-3. **接线与烧录**：依照图解教程断电接线，烧录组合固件，再安装 Mac 软件。
-4. **检查与使用**：按[装配检查表](docs/diy-guide/CHECKLIST.md)检查旋转、停转、提醒灯和合盖后运行。
+## 按你的设备选软件
 
-我现在装的是 L2 带灯盆盖和 P4 透明灯帽，转动和亮灯都正常。花心、透明灯帽、枝干与盆盖这几处没用胶，连接还有点松，后面会继续改；目前搬动时托住花盆就好。详细装配过程见[制作教程](docs/diy-guide/README.md)。
-
-## 它怎样工作
-
-```mermaid
-flowchart LR
-    apps["AI 应用<br/>Codex / WorkBuddy / DSH"] --> bridge["Mac 本地桥接<br/>归并任务状态"]
-    bridge --> board["USB 控制板<br/>旋转＋灯光固件"]
-    board --> flower["桌面小花<br/>花盘与呼吸灯"]
-```
-
-Mac 上的小花软件读取本机任务状态，通过 USB 把指令发给 ESP32，再由控制板驱动电机和提醒灯。
-
-| 想了解什么 | 从这里看 |
+| 手上的设备和应用 | 从哪里开始 |
 | --- | --- |
-| 下载包对应的源码 | [v0.7.0 源码](https://github.com/dalaofei1154/rotating-flower/tree/v0.7.0/m1) |
-| DSH 适配与安装 | [适配说明](docs/dsh-macos.md) |
-| 硬件与固件 | [模型文件](hardware/README.md) · [组合固件](firmware/README.md) |
-| 制作资料更新 | [更新记录](docs/open-release/RELEASE_NOTES.md) |
+| Apple 芯片 Mac，用 Codex、WorkBuddy 或 DeepSeek Harness | [Mac 稳定版 v0.7.0](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0)。Codex、WorkBuddy 需要 macOS 12 或以上，DeepSeek Harness 需要 macOS 13 或以上。 |
+| Apple 芯片 Mac，小花已装四色固件 | [Mac 四色桥接预览版 .2](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0-mac-rgb-upgrade.2)。如果还是旧版琥珀灯固件，先按[板型升级说明](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0-mac-rgb-upgrade.1)核对自己的板子。 |
+| Windows，用原生 Codex | [Windows 四色候选版 rc.3](https://github.com/dalaofei1154/rotating-flower/releases/tag/v0.7.0-windows-codex-colors-rc.3) · [Windows 安装与验证说明](docs/windows.md) |
+| Claude Code 或 Qoder CN | 按源码接入 [Claude Code 交互式命令行](docs/claude-code.md#中文说明)或 [Qoder CN](docs/qodercn.md)。Claude Code 已测 Windows CLI 2.1.225，Mac 和实物联动还待验证。 |
+
+Mac 稳定版解压后，双击 **安装小花.command**，安装包自带 Python。使用 DeepSeek Harness 时，先打开一次应用，再装小花，装完重启应用以加载插件。[安装、升级与卸载](docs/open-release/INSTALL.md) · [DeepSeek Harness 接入说明](docs/dsh-macos.md)
+
+## 看懂花盘和灯
+
+电脑上的程序读取本地任务状态，通过 USB 告诉 ESP32 该怎么驱动电机和灯。如果一项任务还在跑，另一项等你回答，你会看到花一边转、一边亮灯。多项任务同时运行时，花盘取当前最高的预设转速。任务全部结束、也没有待处理的事时，花停、灯灭。
+
+| Codex 四色版的表现 | 它在告诉你什么 |
+| --- | --- |
+| 红灯呼吸 | 有操作需要你批准 |
+| 黄灯亮 | 有任务在等你打字回复 |
+| 蓝灯亮 | 有选项等你来选 |
+| 花在转，绿灯常亮 | 有一份结果还没读，另一项任务仍在跑 |
+
+[看实物上的四种灯色](docs/media/codex-four-colors-preview.jpg) · [v0.7.0 桥接源码](https://github.com/dalaofei1154/rotating-flower/tree/v0.7.0/m1)
 
 <a id="faq"></a>
 
-## 常见问题
+## 关于这朵花
 
-**小花需要联网或填写 API Key 吗？会上传我的对话吗？**<br />
-小花通过 USB 连接 Mac，读取应用在本机的任务状态，不需要另填 API Key，也不向本项目服务器上传任务记录。AI 应用照常用你自己的账号登录。[本地数据说明](docs/open-release/INSTALL.md#data)
+小花读取应用在本机的任务状态，无需单独填写 API Key。任务记录不会上传到本项目的服务器。[本地数据说明](docs/open-release/INSTALL.md#data)
 
-**现在还能下载模型吗？**<br />
-视频同款 B01 雏菊已公开 STL、3MF 和 Blender 源文件。[下载十件套与打印说明](hardware/README.md)
+我是 **Flynn**，负责这朵花的设计和实物制作，建模和代码用到了 AI 工具。雏菊造型的灵感来自**秋池飞叶**。如果你也装了一朵，欢迎发张照片给我看看。[晒出你的小花](https://github.com/dalaofei1154/rotating-flower/issues) · [创作与致谢](docs/open-release/ATTRIBUTION.md) · [Windows 贡献记录](docs/windows-contributions.md) · [参与贡献](CONTRIBUTING.md)
 
-## 分享你做的小花
-
-如果你也做了一朵，欢迎在 [Issues](https://github.com/dalaofei1154/rotating-flower/issues) 发张照片，顺便说说用的打印机和耗材。改好了哪个接口、遇到了什么问题，也可以在那里交流。[参与贡献](CONTRIBUTING.md) · [创作与参考说明](docs/open-release/ATTRIBUTION.md)
-
-- **软件与固件：MIT。**
-- **原创教程文字：CC BY 4.0。**
-- **模型、图片、渲染与视频：CC BY-NC-SA 4.0。**
-
-各类文件的许可和第三方素材说明见 [LICENSES](LICENSES.md)。模型或图片、视频等素材如需商用，请联系我。
-
-这是 Flynn 的个人项目，建模和代码也借助了 AI 工具。项目原名 `codex-rotating-flower`。
+软件与固件采用 MIT 许可，教程文字采用 CC BY 4.0，模型、图片、渲染与视频采用 CC BY-NC-SA 4.0。[许可范围与商用说明](LICENSES.md)
