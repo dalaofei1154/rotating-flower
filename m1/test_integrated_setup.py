@@ -72,6 +72,19 @@ class IntegratedSetupTests(unittest.TestCase):
         self.assertEqual(receipt['source'], 'claude')
         self.assertFalse(custom.exists())
 
+    def test_zcode_opt_in_survives_mac_reinstallation(self):
+        custom = self.root / 'ZCode custom'
+        self.assertEqual(setup.configuration(None)['source'], 'workbuddy')
+        with patch.object(setup, 'launchctl', return_value=True), \
+             patch.object(setup.os, 'getuid', return_value=501, create=True):
+            setup.install(setup.configuration(None, 'zcode', zcode_root=custom))
+        previous = setup.existing()
+        self.assertEqual(previous['options']['--zcode-root'], str(custom.resolve()))
+        self.assertEqual(setup.configuration(previous)['source'], 'workbuddy,zcode')
+        self.assertEqual(setup.configuration(previous)['zcode_root'], custom.resolve())
+        self.assertEqual(setup.configuration(previous, 'workbuddy')['source'], 'workbuddy')
+        self.assertFalse(custom.exists())
+
     def test_upgrade_preserves_claude_opt_in_and_custom_root(self):
         self.prior('claude', revision=setup.REVISION)
         saved = self.root / 'saved Claude config'

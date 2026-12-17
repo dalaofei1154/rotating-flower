@@ -19,7 +19,7 @@ RUNTIME_FILES = ("integrated_setup.py", "integrated_install.sh", "dsh_setup.py",
 BRIDGE_FILES = ("integrated_bridge.py", "attention_state.py", "motor_bridge_base.py",
                 "runtime_feed.py", "state_reducer.py", "root_catalog.py", "workbuddy_adapter.py",
                 "dsh_adapter.py", "qodercn_adapter.py", "claude_code_adapter.py",
-                "claude_process.py", "source_config.py", "platform_support.py",
+                "claude_process.py", "zcode_adapter.py", "source_config.py", "platform_support.py",
                 "serial_transport.py", "windows_ipc.py")
 
 GUIDE = """小花 · Mac 统一安装
@@ -154,9 +154,9 @@ def build(output: Path, python_archive: Path) -> Path:
         shutil.copytree(folder, final_folder)
     (output / 'package_manifest.json').write_text(json.dumps({
         'version': VERSION, 'architecture': 'arm64', 'source_selection': 'installed-apps',
-        'supported_sources': ['codex', 'workbuddy', 'dsh', 'qodercn', 'claude'],
+        'supported_sources': ['codex', 'workbuddy', 'dsh', 'qodercn', 'claude', 'zcode'],
         'auto_detected_sources': ['codex', 'workbuddy', 'dsh', 'qodercn'],
-        'explicit_opt_in_sources': ['claude'], 'python_source': PYTHON_URL,
+        'explicit_opt_in_sources': ['claude', 'zcode'], 'python_source': PYTHON_URL,
         'python_sha256': digest, 'resources': checksums,
         'zip_sha256': hashlib.sha256(archive.read_bytes()).hexdigest(),
         'apple_developer_signed': False, 'notarized': False,

@@ -1,9 +1,9 @@
 """Stable source names, with legacy 'both' (Codex + WorkBuddy) aliases."""
 from itertools import combinations
 
-NAMES = ('codex', 'workbuddy', 'dsh', 'qodercn', 'claude')
+NAMES = ('codex', 'workbuddy', 'dsh', 'qodercn', 'claude', 'zcode')
 LABELS = {'codex': 'Codex', 'workbuddy': 'WorkBuddy', 'dsh': 'DeepSeek Harness',
-          'qodercn': 'Qoder CN', 'claude': 'Claude Code'}
+          'qodercn': 'Qoder CN', 'claude': 'Claude Code', 'zcode': 'ZCode'}
 # 'all' keeps its historical meaning so an existing installation upgrade does
 # not start reporting a new, never-initialized source. New sources are opt-in.
 LEGACY_ALL = ('codex', 'workbuddy', 'dsh')

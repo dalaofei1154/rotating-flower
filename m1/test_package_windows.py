@@ -36,7 +36,7 @@ class WindowsPackageTests(unittest.TestCase):
         (root / 'LICENSE').write_text('fixture license')
         (root / 'docs').mkdir()
         for name in ('windows.md', 'windows-contributions.md', 'qodercn.md',
-                     'claude-code.md', 'claude-code-validation.md'):
+                     'claude-code.md', 'claude-code-validation.md', 'zcode.md'):
             (root / 'docs' / name).write_text('fixture documentation')
         for name in package.BRIDGE_FILES:
             (source / 'integrated' / name).write_text('# fixture\n')
@@ -87,6 +87,7 @@ class WindowsPackageTests(unittest.TestCase):
                 self.assertIn('qodercn', manifest['supported_sources'])
                 self.assertIn('claude', manifest['supported_sources'])
                 self.assertIn('claude', manifest['explicit_opt_in_sources'])
+                self.assertIn('zcode', manifest['explicit_opt_in_sources'])
                 self.assertIn('workbuddy,claude', manifest['source_choices'])
                 self.assertIn('codex,workbuddy,dsh,qodercn', manifest['source_choices'])
                 self.assertFalse(manifest['qodercn_windows_runtime_verified'])

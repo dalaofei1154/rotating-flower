@@ -16,6 +16,7 @@ import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'integrated'))
 from platform_support import read_status_snapshot
+from zcode_adapter import resolve_root as resolve_zcode_root
 from source_config import CHOICES, enabled_sources
 from claude_code_adapter import claude_root as resolve_claude_root
 from dsh_setup import DshPluginChange
@@ -30,6 +31,7 @@ BRIDGE_FILES = (
     'workbuddy_adapter.py', 'dsh_adapter.py', 'qodercn_adapter.py', 'source_config.py',
     'claude_code_adapter.py', 'claude_process.py',
     'platform_support.py', 'serial_transport.py', 'windows_ipc.py',
+    'zcode_adapter.py',
 )
 APP_FILES = ('windows_setup.py', 'dsh_setup.py', 'dsh/flower-observer.mjs',
              'windows/requirements.txt')
@@ -126,6 +128,7 @@ def merged_settings(previous, args):
                                    if (p / 'workbuddy.db').is_file()), Path.home() / '.workbuddy')),
         'qoder_root': str(Path.home() / '.qoder-cn'), 'qoder_app_data': None,
         'claude_root': None,
+        'zcode_root': None,
         'codex_endpoint': None, 'port': 'auto', 'dry_run': True,
     }
     result = {**defaults, **prior}
@@ -140,6 +143,8 @@ def merged_settings(previous, args):
     if result['qoder_app_data'] is not None:
         result['qoder_app_data'] = str(Path(result['qoder_app_data']).expanduser().resolve())
     result['claude_root'] = str(resolve_claude_root(result['claude_root']))
+    if result['zcode_root'] is not None or 'zcode' in enabled_sources(result['source']):
+        result['zcode_root'] = str(resolve_zcode_root(result['zcode_root']))
     return result
 
 
@@ -150,7 +155,7 @@ def bridge_command(root, config, *, once=False, launch_id=''):
     settings = config['settings']
     for key in ('source', 'sessions_root', 'workbuddy_root', 'port'):
         command += ['--' + key.replace('_', '-'), settings[key]]
-    for key in ('qoder_root', 'qoder_app_data', 'claude_root'):
+    for key in ('qoder_root', 'qoder_app_data', 'claude_root', 'zcode_root'):
         if settings.get(key):
             command += ['--' + key.replace('_', '-'), settings[key]]
     if settings.get('codex_endpoint'):
@@ -517,6 +522,7 @@ def make_parser():
     parser.add_argument('--qoder-root', type=Path)
     parser.add_argument('--qoder-app-data', type=Path)
     parser.add_argument('--claude-root', type=Path)
+    parser.add_argument('--zcode-root', type=Path)
     parser.add_argument('--codex-endpoint')
     parser.add_argument('--port')
     mode = parser.add_mutually_exclusive_group()

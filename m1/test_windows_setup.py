@@ -51,6 +51,14 @@ class WindowsSetupTests(unittest.TestCase):
             'workbuddy_root': str((root / '自定 workbuddy').resolve()), 'port': 'COM12',
             'codex_endpoint': r'\\.\pipe\confirmed fixture', 'dry_run': False, **settings}}
 
+    def test_zcode_home_saved_on_opt_in_and_preserved_on_upgrade(self):
+        args = setup.make_parser().parse_args(['install', '--source', 'zcode'])
+        with patch.dict(os.environ, {'ZCODE_HOME': str(self.home / 'custom root')}):
+            settings = setup.merged_settings(None, args)
+        self.assertEqual(settings['zcode_root'], str((self.home / 'custom root').resolve()))
+        again = setup.merged_settings({'settings': settings}, args)
+        self.assertEqual(again['zcode_root'], settings['zcode_root'])
+
     def test_first_install_is_dry_run_and_upgrade_preserves_all_settings(self):
         args = setup.make_parser().parse_args(['install'])
         self.assertTrue(setup.merged_settings(None, args)['dry_run'])
@@ -351,7 +359,8 @@ class WindowsSetupTests(unittest.TestCase):
                     settings = setup.merged_settings(previous, args)
                     self.assertEqual(settings, {**previous['settings'], 'source': selection,
                     'claude_root': str((self.home / '.claude').resolve()),
-                    'qoder_root': str((self.home / '.qoder-cn').resolve()), 'qoder_app_data': None})
+                    'qoder_root': str((self.home / '.qoder-cn').resolve()), 'qoder_app_data': None,
+                    'zcode_root': None})
                     config = {**previous, 'settings': settings}
                     setup.write_json(root / 'config.json', config)
                     self.assertEqual(setup.read_config(root), config)
@@ -418,7 +427,8 @@ class WindowsSetupTests(unittest.TestCase):
             settings = setup.read_config(root)['settings']
             self.assertEqual(settings, {**previous['settings'], 'source': 'workbuddy,dsh',
                 'claude_root': str((self.home / '.claude').resolve()),
-                'qoder_root': str((self.home / '.qoder-cn').resolve()), 'qoder_app_data': None})
+                'qoder_root': str((self.home / '.qoder-cn').resolve()), 'qoder_app_data': None,
+                'zcode_root': None})
 
     def test_switching_away_from_dsh_removes_only_managed_configuration(self):
         with tempfile.TemporaryDirectory() as temp:

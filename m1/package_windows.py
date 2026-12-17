@@ -94,7 +94,7 @@ def source_revision(root, exported_commit=None):
                                 capture_output=True, text=True, check=True, timeout=5).stdout.strip()
         changed = subprocess.run(['git', 'status', '--porcelain', '--untracked-files=all', '--',
                                   'm1', 'docs/windows.md', 'docs/windows-contributions.md', 'docs/qodercn.md',
-                                  'docs/claude-code.md', 'docs/claude-code-validation.md'],
+                                  'docs/claude-code.md', 'docs/claude-code-validation.md', 'docs/zcode.md'],
                                  cwd=root, capture_output=True, text=True, check=True, timeout=5).stdout
         return {'commit': commit, 'dirty': bool(changed.strip())}
     except (OSError, subprocess.SubprocessError):
@@ -109,7 +109,7 @@ def build(output: Path, source_commit=None):
     files.update({f'app/{name}': source / name for name in APP_FILES})
     files['LICENSE'] = source.parent / 'LICENSE'
     for name in ('windows.md', 'windows-contributions.md', 'qodercn.md',
-                 'claude-code.md', 'claude-code-validation.md'):
+                 'claude-code.md', 'claude-code-validation.md', 'zcode.md'):
         files['docs/' + name] = source.parent / 'docs' / name
     missing = [str(path) for path in files.values() if not path.is_file()]
     if missing:
@@ -124,8 +124,8 @@ def build(output: Path, source_commit=None):
     manifest = {'version': VERSION, 'runtime_bundled': False, 'requires_python': '>=3.11',
                 'installation_network_downloads': True, 'hardware_verified': False,
                 'windows_runtime_verified': False, 'default_dry_run': True,
-                'supported_sources': ['codex', 'workbuddy', 'dsh', 'qodercn', 'claude'],
-                'explicit_opt_in_sources': ['claude'], 'source_choices': list(SOURCES),
+                'supported_sources': ['codex', 'workbuddy', 'dsh', 'qodercn', 'claude', 'zcode'],
+                'explicit_opt_in_sources': ['claude', 'zcode'], 'source_choices': list(SOURCES),
                 'dsh_windows_integrated': True, 'dsh_profile': 'desktop',
                 'dsh_windows_runtime_verified': False,
                 'qodercn_windows_runtime_verified': False,

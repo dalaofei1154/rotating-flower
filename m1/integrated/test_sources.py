@@ -16,9 +16,11 @@ class SourceFusionTests(unittest.TestCase):
         self.assertEqual(enabled_sources('both'), ('codex', 'workbuddy'))
         self.assertEqual(enabled_sources('claude'), ('claude',))
         self.assertEqual(LABELS['claude'], 'Claude Code')
+        self.assertEqual(enabled_sources('zcode'), ('zcode',))
+        self.assertEqual(LABELS['zcode'], 'ZCode')
 
     def test_every_source_combination_with_claude_round_trips(self):
-        names = ('codex', 'workbuddy', 'dsh', 'qodercn', 'claude')
+        names = ('codex', 'workbuddy', 'dsh', 'qodercn', 'claude', 'zcode')
         for size in range(1, len(names) + 1):
             for combo in combinations(names, size):
                 with self.subTest(combo=combo):
