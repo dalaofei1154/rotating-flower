@@ -6,6 +6,8 @@
 
 **[下载蓝盆雏菊模型](https://github.com/dalaofei1154/rotating-flower/releases/tag/b01-daisy-20261211)** · **[看中文装配图解](docs/diy-guide/README.md)** · **[选适合你的软件](#compatibility)**
 
+> 🎄 **[圣诞特别款](https://dalaofei1154.github.io/rotating-flower/christmas/?lang=zh)** · 糖果套环、蝴蝶结和透光星帽
+
 <p align="center"><img src="docs/media/codex-four-colors-preview.jpg" width="580" alt="Mac 旁的小猫旋转花。下方四张实拍依次演示红灯等审批、黄灯等打字、蓝灯等选择、绿灯常亮提示未读结果。" /></p>
 
 <a id="watch"></a>

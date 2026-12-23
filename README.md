@@ -6,6 +6,8 @@ I built this USB desk daisy so I could tell when Codex needed me without switchi
 
 **[Print the blue-pot daisy](https://github.com/dalaofei1154/rotating-flower/releases/tag/b01-daisy-20261211)** · **[Follow the illustrated build](docs/diy-guide/README.en.md)** · **[Choose your software](#compatibility)**
 
+> 🎄 **[Christmas edition](https://dalaofei1154.github.io/rotating-flower/christmas/)** · Dress up your daisy with a striped collar, a bow and a glowing star.
+
 <p align="center"><img src="docs/media/codex-four-colors-preview-en.jpg" width="580" alt="A cat-faced flower next to a Mac. Four close-ups show the red approval light, yellow text-input light, blue choice light and steady green unread-result light." /></p>
 
 <a id="watch"></a>
