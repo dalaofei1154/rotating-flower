@@ -1,0 +1,40 @@
+name: Publish Rotating Flower website
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/christmas/**'
+      - '.github/workflows/flower-pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: flower-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}christmas/
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: site/christmas
+      - uses: actions/configure-pages@v5
+      - name: Stage the Christmas edition
+        run: |
+          mkdir -p _site/christmas
+          cd site/christmas
+          cp index.html style.css maker.css collar.jpg bow.jpg star.jpg daisy.png bow-colours.png still.jpg rivet-EN.mp4 rivet-ZH.mp4 Candy-collar-R2.stl Bow.3mf Star-16.stl Rotating-Flower-Christmas.zip ../../_site/christmas/
+          echo '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./christmas/"><title>Rotating Flower</title><a href="./christmas/">Christmas edition</a>' > ../../_site/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
